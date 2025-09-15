@@ -1,5 +1,6 @@
 .{
-    .name = "freetype",
+    .name = .freetype,
+    .fingerprint = 0xac2059b605e18173,
     .version = "0.0.0",
     .paths = .{
         "include",
@@ -13,8 +14,8 @@
     },
     .dependencies = .{
         .brotli = .{
-            .url = "https://pkg.machengine.org/brotli/10961426f03016e273f4f4653eae907e9e2339b6.tar.gz",
-            .hash = "122031789a7c6364c2f99164c1183661bb5fe914ad7336cc224039c7fba649f35c47",
+            .url = "https://github.com/zxubian/brotli/archive/refs/heads/0.15.1.zip",
+            .hash = "12207a23a28124313650e4da4586288b50d327a8f825913d94cbbe6b615e10709a7f",
             .lazy = true,
         },
     },

@@ -7,10 +7,16 @@ pub fn build(b: *std.Build) void {
     const use_system_zlib = b.option(bool, "use_system_zlib", "Use system zlib") orelse false;
     const enable_brotli = b.option(bool, "enable_brotli", "Build Brotli") orelse true;
 
-    const lib = b.addStaticLibrary(.{
+    const lib = b.addLibrary(.{
         .name = "freetype",
-        .target = target,
-        .optimize = optimize,
+        .linkage = .static,
+        .root_module = b.createModule(
+            .{
+                .link_libc = true,
+                .target = target,
+                .optimize = optimize,
+            },
+        ),
     });
     lib.linkLibC();
     lib.addIncludePath(b.path("include"));
@@ -22,10 +28,7 @@ pub fn build(b: *std.Build) void {
 
     if (enable_brotli) {
         lib.root_module.addCMacro("FT_CONFIG_OPTION_USE_BROTLI", "1");
-        if (b.lazyDependency("brotli", .{
-            .target = target,
-            .optimize = optimize,
-        })) |dep| lib.linkLibrary(dep.artifact("brotli"));
+        if (b.lazyDependency("brotli", .{})) |dep| lib.linkLibrary(dep.artifact("brotli"));
     }
 
     lib.root_module.addCMacro("HAVE_UNISTD_H", "1");
